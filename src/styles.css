@@ -1,0 +1,48 @@
+  :root { -webkit-text-size-adjust: 100%; }
+  html, body { height: 100%; }
+  body {
+    background-color: #FAF8F5;
+    font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  input, textarea, button { font-family: inherit; }
+  textarea { field-sizing: content; }
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
+
+  @keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes toastIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes popIn { from { transform: scale(.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .anim-sheet { animation: sheetUp .26s cubic-bezier(.22,1,.36,1); }
+  .anim-fade { animation: fadeIn .2s ease-out; }
+  .anim-toast { animation: toastIn .22s cubic-bezier(.22,1,.36,1); }
+  .anim-pop { animation: popIn .24s cubic-bezier(.22,1,.36,1); }
+
+  /* ── 인쇄 / PDF ────────────────────────────────────────── */
+  .print-sheet { display: none; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 13mm 12mm; }
+    html, body { background: #fff !important; }
+    body * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .app-shell, .no-print, .toast-wrap { display: none !important; }
+    .print-sheet { display: block !important; color: #111; }
+    .print-sheet h1 { font-size: 19pt; font-weight: 800; letter-spacing: -.02em; margin: 0 0 3px; }
+    .print-sheet .ps-sub { font-size: 8.5pt; color: #666; margin: 0 0 5mm; }
+    .print-sheet table { width: 100%; border-collapse: collapse; }
+    .print-sheet th,
+    .print-sheet td { border: 1px solid #cfcfcf; padding: 2.6mm 2.4mm; font-size: 9pt; line-height: 1.45; vertical-align: top; word-break: keep-all; }
+    .print-sheet th { background: #f4f4f2; font-weight: 700; font-size: 8.5pt; text-align: center; }
+    .print-sheet td.day { width: 11mm; text-align: center; font-weight: 800; background: #fafaf8; }
+    .print-sheet td.lunch { background: #fff7ed; }
+    .print-sheet .ps-prep { margin-top: 5mm; }
+    .print-sheet .ps-prep h2 { font-size: 9.5pt; font-weight: 800; margin: 0 0 2mm; }
+    .print-sheet .ps-prep ul { list-style: none; padding: 0; margin: 0; }
+    .print-sheet .ps-prep li { font-size: 8.5pt; color: #333; padding: 1.6mm 0; border-bottom: 1px dotted #dcdcdc; line-height: 1.5; }
+    .print-sheet .ps-prep b { display: inline-block; width: 13mm; color: #111; }
+    .print-sheet .ps-foot { margin-top: 5mm; font-size: 7.5pt; color: #aaa; }
+    .print-sheet .ps-shop { margin-top: 4mm; font-size: 8.5pt; color: #333; }
+  }

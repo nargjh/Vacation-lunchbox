@@ -1,0 +1,18 @@
+{
+  "name": "vacation-lunchbox",
+  "version": "1.2.0",
+  "private": true,
+  "description": "방학도시락 식단표 — 빌드하면 외부 스크립트 없는 index.html 한 파일이 만들어집니다.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@babel/core": "7.24.7",
+    "@babel/preset-react": "7.24.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "3.4.17",
+    "terser": "5.31.0"
+  }
+}
